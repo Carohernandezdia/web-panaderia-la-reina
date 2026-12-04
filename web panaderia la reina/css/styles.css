@@ -1,0 +1,245 @@
+/* ===== Colores de La Reina (se cambian aquí, en un solo lugar) ===== */
+:root{
+  color-scheme: light;
+  --texto:#2D2A26;                 /* gris oscuro para las letras */
+  --blanco:#FFFFFF; --beige:#F8F1E4; --linea:#EBE0CC;
+  --naranja:#F08A24; --naranja-osc:#D8731A;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blanco);color:var(--texto);font:400 17px/1.6 "Nunito",system-ui,sans-serif}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.12;margin:0 0 .4em}
+p{margin:0 0 1em}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:46px 0}
+.titulo{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:900}
+.btn{display:inline-block;border:0;border-radius:999px;padding:12px 26px;font:800 .95rem "Nunito",sans-serif;letter-spacing:.02em;text-decoration:none;cursor:pointer;background:var(--naranja);color:#fff}
+.btn:hover{background:var(--naranja-osc)}
+.btn-claro{background:#fff;color:var(--naranja-osc)} .btn-claro:hover{background:var(--beige)}
+
+/* ===== Franja y encabezado (limpio, en blanco) ===== */
+.franja{background:var(--naranja);color:#fff;text-align:center;font-weight:700;font-size:.85rem;padding:6px 12px}
+header{background:var(--blanco);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:20}
+.bar{max-width:1100px;margin:0 auto;padding:6px 20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+nav{display:flex;gap:16px;white-space:nowrap} nav a{color:var(--texto);text-decoration:none;font-weight:700;font-size:.95rem} nav a:hover{color:var(--naranja-osc)}
+.logo img{height:66px;width:auto}
+.derecha{display:flex;gap:10px;justify-content:flex-end;align-items:center}
+.pill{border:2px solid var(--naranja);color:var(--naranja-osc);border-radius:999px;padding:7px 16px;font-weight:800;text-decoration:none;font-size:.9rem}
+.red{width:36px;height:36px;border:2px solid var(--linea);border-radius:50%;display:grid;place-items:center;color:var(--texto);text-decoration:none;font-weight:800;font-size:.8rem}
+.menu-btn{display:none;background:none;border:2px solid var(--linea);color:var(--texto);border-radius:10px;padding:6px 10px;font:800 .9rem "Nunito",sans-serif}
+@media(max-width:860px){
+  .bar{grid-template-columns:auto 1fr}
+  .logo{order:-1} .logo img{height:54px}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--linea);flex-direction:column;padding:10px 20px 16px}
+  nav.open{display:flex}
+  .menu-btn{display:block} .red,.pill{display:none}
+  .btn-wa{padding:9px 16px;font-size:.88rem}
+}
+
+/* ===== Banners: foto, letras y contacto, todo dentro del mismo banner ===== */
+.hero{position:relative;overflow:hidden}
+.slide{display:none;position:relative;height:clamp(360px,30vw,520px);background:var(--bg);color:var(--texto)}
+.slide.on{display:block;animation:entra .6s}
+@keyframes entra{from{opacity:0}to{opacity:1}}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}   /* el producto está a la derecha: si la pantalla recorta, recorta por la izquierda (vacía) */
+.slide .txt{position:absolute;left:max(5%,calc(50% - 530px));top:50%;transform:translateY(-50%);width:min(46%,540px)}
+.slide h1,.slide h2{font-size:clamp(1.2rem,2.8vw,2.3rem);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.slide p{font-size:clamp(.9rem,1.5vw,1.2rem);font-weight:600;margin-bottom:.9em}
+/* Contacto dentro del banner: Instagram con icono y lugar en pastilla blanca */
+.contacto{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:16px}
+.ig{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;font-weight:800;font-size:clamp(.95rem,1.8vw,1.35rem)}
+.ig svg{width:1.5em;height:1.5em}
+.lugar{background:#fff;color:var(--texto);border-radius:999px;padding:5px 20px;font-weight:800;font-size:clamp(.8rem,1.3vw,1rem)}
+.s6 .txt{width:min(40%,480px)}   /* postres: texto un poco más angosto para no tocar el chocoflan */
+.s2{color:#fff}   /* el banner de pan (s3) y los claros llevan letra oscura */
+.s5 .btn{background:var(--texto)}
+.s3 .btn{background:#fff;color:var(--naranja-osc)}
+.flecha{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--texto);font-size:1.6rem;cursor:pointer;line-height:1}
+.izq{left:12px} .der{right:12px}
+.puntos{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.puntos i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.65);cursor:pointer;display:block}
+.puntos i.on{background:var(--naranja)}
+/* Celular: foto arriba que se funde con el color del banner, y todo el texto centrado debajo */
+@media(max-width:760px){
+  .slide{aspect-ratio:auto;height:auto}
+  .slide.on{display:flex;flex-direction:column}
+  .slide img{position:static;width:100%;height:210px;object-position:right center;-webkit-mask-image:linear-gradient(to bottom,#000 65%,transparent);mask-image:linear-gradient(to bottom,#000 65%,transparent)}
+  .slide .txt{position:static;transform:none;width:100%;padding:4px 22px 46px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .slide h1,.slide h2{font-size:1.5rem}
+  .contacto{align-items:center}
+  .flecha{display:none}
+}
+
+/* ===== Tarjetas ===== */
+.tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.tarjetas{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.tarjetas{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:24px 24px 24px 6px;overflow:hidden;border:1px solid var(--linea);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .t{padding:14px 16px 18px} .card h3{font-size:1.2rem;font-weight:700} .card p{margin:0;font-size:.95rem}
+/* Tarjeta con fotos que cambian solas (momentos especiales) */
+.foto{position:relative;aspect-ratio:4/3;overflow:hidden}
+.rota img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;opacity:0;transition:opacity .9s}
+.rota img.on{opacity:1}
+/* Tarjeta de texto (sin foto): naranja */
+.card.lista{background:var(--naranja);border-color:var(--naranja);color:#fff;display:flex;align-items:center}
+.card.lista .t{padding:22px 24px}
+.card.lista h3{font-size:1.5rem}
+.card.lista ul{list-style:none;padding:0;margin:0 0 14px;font-weight:700;font-size:1.1rem;display:grid;gap:4px}
+.card.lista .mas{color:#fff;display:inline-block;padding-top:0}
+
+/* ===== Tortas ===== */
+.tortas{background:var(--beige)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+@media(max-width:760px){.dos{grid-template-columns:1fr}}
+form{background:#fff;border:1px solid var(--linea);border-radius:22px;padding:20px;display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--linea);border-radius:12px;background:#fff;color:var(--texto);width:100%}
+
+/* ===== Empresas, nosotros, pie ===== */
+.empresas{background:var(--naranja);color:#fff;border-radius:28px;padding:34px 28px}
+.empresas h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:900} .empresas ul{padding-left:20px;margin:0 0 18px}
+.sello{max-width:260px;width:100%;margin:0 auto} .sello img{width:100%}
+footer{background:var(--beige);border-top:1px solid var(--linea);padding:34px 0 40px;font-size:.95rem}
+footer a{color:var(--naranja-osc);font-weight:700}
+.pie{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:760px){.pie{grid-template-columns:1fr}}
+
+/* ===== Cotizar torta ===== */
+.tortas .intro{text-align:center;max-width:640px;margin:0 auto 22px}
+.tortas form{max-width:640px;margin:0 auto}
+fieldset{border:0;padding:0;margin:0} legend{font-weight:700;font-size:.92rem;margin-bottom:8px;padding:0}
+.tamanos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tam{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border:2px solid var(--linea);border-radius:16px;padding:12px 6px;cursor:pointer;font-weight:400;background:#fff}
+.tam input{position:absolute;opacity:0;width:1px;height:1px}
+.tam:has(input:checked){border-color:var(--naranja);background:#FFF4E6}
+.tam:has(input:focus-visible){outline:3px solid var(--naranja)}
+.tam b{font-size:.95rem} .tam small{font-size:.8rem;color:#6b645c}
+.tarta svg{width:76px;height:76px;display:block}
+.nota{font-size:.82rem;color:#6b645c;margin:8px 0 0}
+.aviso{background:#FFF4E6;border-left:4px solid var(--naranja);border-radius:10px;padding:10px 14px;font-size:.92rem}
+@media(max-width:480px){.tarta svg{width:56px;height:56px}.tam b{font-size:.85rem}.tam small{font-size:.72rem}}
+
+/* ===== Empresas ===== */
+.empresas>p{max-width:640px}
+.serv{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0 22px}
+.serv div{background:rgba(255,255,255,.18);border-radius:16px;padding:14px 16px}
+.serv h3{font-size:1.05rem;font-weight:700;margin:0 0 .25em} .serv p{margin:0;font-size:.92rem}
+@media(max-width:640px){.serv{grid-template-columns:1fr}}
+
+/* ===== Ajustes nuevos ===== */
+[hidden]{display:none!important}                       /* arregla el campo "¿Cuál ocasión?" que no se ocultaba */
+.red svg{width:18px;height:18px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.78rem;letter-spacing:.08em;color:var(--naranja-osc)}
+.eyebrow::before{content:"";width:22px;height:3px;background:var(--naranja)}
+.sub{max-width:640px;color:#5d574f;margin-bottom:22px}
+
+/* Cotizar torta: información a un lado y formulario al otro */
+.tortas{background:#fff}
+.cot{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.cot-info .titulo{margin-top:8px}
+.pasos{list-style:none;padding:0;margin:20px 0;display:grid;gap:14px;counter-reset:p}
+.pasos li{display:flex;gap:12px;align-items:flex-start}
+.pasos li::before{counter-increment:p;content:counter(p);flex:none;width:32px;height:32px;border-radius:50%;background:var(--naranja);color:#fff;display:grid;place-items:center;font-weight:800}
+.pasos li:nth-child(even)::before{background:var(--texto)}
+.pasos b{display:block}
+.tortas form#formTorta{max-width:none;margin:0;background:var(--beige);border:0;border-radius:28px;padding:26px 24px}
+#formTorta h3{font-size:1.4rem;margin:0}
+.sub2{margin:0;color:#6b645c;font-size:.92rem}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.cot{grid-template-columns:1fr;gap:26px}}
+@media(max-width:520px){.fila{grid-template-columns:1fr}}
+
+/* Ventas corporativas: tarjetas */
+.serv-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1000px){.serv-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.serv-cards{grid-template-columns:1fr}}
+.serv-card{display:flex;flex-direction:column;background:var(--beige);border:1px solid var(--linea);border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.serv-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.serv-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.serv-card .cuerpo{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{align-self:flex-start;background:#fff;color:var(--naranja-osc);font-weight:800;font-size:.68rem;letter-spacing:.08em;padding:4px 12px;border-radius:999px}
+.serv-card h3{font-size:1.2rem;margin:0}
+.serv-card p{font-size:.92rem;color:#5d574f;margin:0}
+.mas{margin-top:auto;padding-top:8px;color:var(--naranja-osc);font-weight:800}
+
+/* Banda naranja final */
+.banda{background:var(--naranja);color:#fff;padding:38px 0;position:relative;overflow:hidden}
+.banda::after{content:"";position:absolute;right:-70px;top:-60px;width:260px;height:260px;border:46px solid rgba(255,255,255,.16);border-radius:50%}
+.banda .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;position:relative;z-index:1}
+.banda h2{font-size:clamp(1.4rem,3.4vw,2.1rem);font-weight:900;margin:0}
+
+/* Página de ventas corporativas */
+.pag-hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.pag-hero h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:900;margin-top:8px}
+.pag-hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px}
+.pasos4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.paso{border:2px dashed var(--linea);border-radius:20px;padding:18px}
+.paso h3{font-size:1.05rem} .paso p{margin:0;font-size:.92rem;color:#5d574f}
+.num{width:34px;height:34px;border-radius:50%;background:var(--naranja);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.paso:nth-child(even) .num{background:var(--texto)}
+.momentos{background:var(--beige)}
+.momentos h2{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:900} .momentos h2 span{color:var(--naranja-osc)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chips span{background:#fff;border:1.5px solid var(--linea);border-radius:999px;padding:7px 16px;font-weight:700;font-size:.9rem}
+@media(max-width:860px){.pag-hero .wrap{grid-template-columns:1fr}.pasos4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.pasos4{grid-template-columns:1fr}}
+
+/* Banners de saludo (Navidad, Año Nuevo, gracias...): solo mensaje grande e Instagram, sin botón */
+.saludo .txt{width:min(50%,640px);left:max(5%,calc(50% - 530px));z-index:2}
+.saludo h2{font-size:clamp(2.1rem,6.2vw,4.8rem);line-height:1;letter-spacing:-.01em}
+.saludo h2 span{display:block;font-size:.42em;letter-spacing:.02em;margin-top:.3em}
+.saludo p{font-size:clamp(1rem,2vw,1.5rem);font-weight:700;margin:.6em 0 0}
+.saludo .contacto{margin-top:14px}
+.saludo .ig{font-size:clamp(1rem,1.9vw,1.4rem)}
+.oscuro{color:#fff}
+.oscuro::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(35,18,8,.62) 0%,rgba(35,18,8,.3) 48%,rgba(35,18,8,0) 68%)}
+.oscuro h2,.oscuro p,.oscuro .ig{text-shadow:0 3px 14px rgba(0,0,0,.55)}
+.oscuro h2 span{color:#FFD08A}
+.flecha,.puntos{z-index:3}
+@media(max-width:760px){
+  .slide.saludo.on{display:block;min-height:460px}
+  .slide.saludo img{position:absolute;inset:0;height:100%;-webkit-mask-image:none;mask-image:none;object-position:72% 50%}
+  .slide.saludo .txt{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 20px}
+  .oscuro::before{background:rgba(35,18,8,.5)}
+  .saludo h2{font-size:clamp(2.3rem,12vw,3.4rem)}
+  .saludo .contacto{align-items:center}
+}
+
+
+/* ===== Ajustes de diseño (diciembre) ===== */
+/* Tarjetas "Todo lo que encuentras": fondo durazno suave, foto completa y detalle naranja */
+#buscas{background:#FFF4E6}
+.card{border:0;border-bottom:5px solid var(--naranja);box-shadow:0 4px 14px rgba(216,115,26,.12)}
+.card h3{color:var(--naranja-osc)}
+.card .foto img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.card .foto:not(.rota) img{opacity:1}
+
+/* Tarjetas de ventas corporativas: mismo estilo que las de arriba */
+.serv-card{background:#fff;border:0;border-bottom:5px solid var(--naranja);box-shadow:0 4px 14px rgba(216,115,26,.12)}
+.serv-card h3{color:var(--naranja-osc)}
+#ventas{background:#fff}
+
+/* Cotizar torta: título arriba, 3 pasos en fila y formulario grande abajo */
+.tortas{background:linear-gradient(#FFE9D0,#FFF8EF)}
+.cot{display:block;max-width:900px}
+.cot-info{text-align:center;margin-bottom:26px}
+.cot-info .eyebrow{justify-content:center}
+.pasos{grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 0;text-align:left}
+.pasos li{flex-direction:column;align-items:flex-start;background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 14px rgba(216,115,26,.12)}
+.pasos li:nth-child(even)::before{background:var(--naranja)}
+.pasos li::before{width:38px;height:38px;font-size:1.1rem}
+.pasos b{color:var(--naranja-osc);margin-bottom:2px}
+.pasos li div{font-size:.93rem;line-height:1.4}
+@media(max-width:700px){.pasos{grid-template-columns:1fr}.pasos li{flex-direction:row;align-items:center}}
+.tortas form#formTorta{background:#fff;padding:0;overflow:hidden;gap:0;box-shadow:0 10px 30px rgba(216,115,26,.18)}
+.form-cab{background:var(--naranja);color:#fff;padding:20px 26px}
+.form-cab h3{color:#fff;font-size:1.6rem;margin:0}
+.form-cab .sub2{color:#fff;opacity:.95}
+.form-cuerpo{display:grid;gap:14px;padding:24px 26px 28px}
+.tam{background:#FFF8EF;border-color:#F5DCC0}
+.card.lista h3{color:#fff}
